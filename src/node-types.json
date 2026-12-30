@@ -430,6 +430,21 @@
     }
   },
   {
+    "type": "at_root_query",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "keyword_query",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "at_root_statement",
     "named": true,
     "fields": {},
@@ -437,6 +452,10 @@
       "multiple": true,
       "required": true,
       "types": [
+        {
+          "type": "at_root_query",
+          "named": true
+        },
         {
           "type": "block",
           "named": true
@@ -456,6 +475,10 @@
       "multiple": true,
       "required": true,
       "types": [
+        {
+          "type": "arguments",
+          "named": true
+        },
         {
           "type": "at_keyword",
           "named": true
@@ -4241,6 +4264,10 @@
         {
           "type": "mixin_name",
           "named": true
+        },
+        {
+          "type": "using_clause",
+          "named": true
         }
       ]
     }
@@ -7579,6 +7606,21 @@
     }
   },
   {
+    "type": "using_clause",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "parameters",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "variable_module",
     "named": true,
     "fields": {
@@ -8439,6 +8481,10 @@
     "named": false
   },
   {
+    "type": "using",
+    "named": false
+  },
+  {
     "type": "value",
     "named": true
   },
@@ -8452,6 +8498,10 @@
   },
   {
     "type": "with",
+    "named": false
+  },
+  {
+    "type": "without",
     "named": false
   },
   {
