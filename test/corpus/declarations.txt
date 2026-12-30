@@ -47,8 +47,10 @@ $x: fn(1px, 2px,);
     (call_expression
       (function_name)
       (arguments
-        (integer_value (unit))
-        (integer_value (unit))))))
+        (integer_value
+          (unit))
+        (integer_value
+          (unit))))))
 
 =============================================
 Calls where each argument has multiple values
@@ -129,8 +131,10 @@ $x: fn((0 2px 4px black));
       (arguments
         (parenthesized_value
           (integer_value)
-          (integer_value (unit))
-          (integer_value (unit))
+          (integer_value
+            (unit))
+          (integer_value
+            (unit))
           (plain_value))))))
 
 =======================================================
@@ -149,12 +153,16 @@ $x: fn((0 1px 3px $a, 0 1px 1px $b));
       (arguments
         (list_value
           (integer_value)
-          (integer_value (unit))
-          (integer_value (unit))
+          (integer_value
+            (unit))
+          (integer_value
+            (unit))
           (variable_value)
           (integer_value)
-          (integer_value (unit))
-          (integer_value (unit))
+          (integer_value
+            (unit))
+          (integer_value
+            (unit))
           (variable_value))))))
 
 ============================
@@ -764,6 +772,41 @@ Mixins with interpolations and content
             (at_keyword)))))))
 
 =================================
+Mixins with content arguments
+=================================
+
+@mixin media($types...) {
+  @each $type in $types {
+    @media #{$type} {
+      @content($type);
+    }
+  }
+}
+
+---
+
+(stylesheet
+  (mixin_statement
+    (name)
+    (parameters
+      (rest_parameter
+        (variable_name)))
+    (mixin_block
+      (each_statement
+        (value)
+        (variable_value)
+        (block
+          (media_statement
+            (keyword_query
+              (interpolation
+                (variable_value)))
+            (block
+              (at_rule
+                (at_keyword)
+                (arguments
+                  (variable_value))))))))))
+
+=================================
 Mixins with at-root
 =================================
 
@@ -794,6 +837,56 @@ Mixins with at-root
         (block
           (at_rule
             (at_keyword)))))))
+
+=================================
+At-root with/without query
+=================================
+
+@media print {
+  .page {
+    width: 8in;
+
+    @at-root (without: media) {
+      color: #111;
+    }
+
+    @at-root (with: rule) {
+      font-size: 1.2em;
+    }
+  }
+}
+
+---
+
+(stylesheet
+  (media_statement
+    (keyword_query)
+    (block
+      (rule_set
+        (selectors
+          (class_selector
+            (class_name)))
+        (block
+          (declaration
+            (property_name)
+            (integer_value
+              (unit)))
+          (at_root_statement
+            (at_root_query
+              (keyword_query))
+            (block
+              (declaration
+                (property_name)
+                (color_value
+                  (hex_color)))))
+          (at_root_statement
+            (at_root_query
+              (keyword_query))
+            (block
+              (declaration
+                (property_name)
+                (float_value
+                  (unit))))))))))
 
 =================================
 Placeholders
@@ -1095,7 +1188,7 @@ a {
                   (property_name)
                   (plain_value))))
             value: (color_value
-                     (hex_color))))))))
+              (hex_color))))))))
 
 ==================================================
 CSS if() with style condition and else
@@ -1325,7 +1418,8 @@ a {
           (if_branch
             condition: (if_condition
               (if_supports_condition
-                (font_tech_query (feature_value))))
+                (font_tech_query
+                  (feature_value))))
             value: (plain_value))
           (if_branch
             condition: (if_condition
@@ -1641,13 +1735,20 @@ Nested property declarations (namespace only)
 
 (stylesheet
   (rule_set
-    (selectors (class_selector (class_name)))
+    (selectors
+      (class_selector
+        (class_name)))
     (block
       (nested_declaration
         (property_name)
         (block
-          (declaration (property_name) (plain_value))
-          (declaration (property_name) (integer_value (unit))))))))
+          (declaration
+            (property_name)
+            (plain_value))
+          (declaration
+            (property_name)
+            (integer_value
+              (unit))))))))
 
 =============================================
 Nested property declarations (with value)
@@ -1664,11 +1765,19 @@ Nested property declarations (with value)
 
 (stylesheet
   (rule_set
-    (selectors (class_selector (class_name)))
+    (selectors
+      (class_selector
+        (class_name)))
     (block
       (nested_declaration
         (property_name)
         (plain_value)
         (block
-          (declaration (property_name) (integer_value (unit)))
-          (declaration (property_name) (integer_value (unit))))))))
+          (declaration
+            (property_name)
+            (integer_value
+              (unit)))
+          (declaration
+            (property_name)
+            (integer_value
+              (unit))))))))

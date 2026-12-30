@@ -245,9 +245,15 @@ html {
 (stylesheet
   (single_line_comment)
   (rule_set
-    (selectors (tag_name))
+    (selectors
+      (tag_name))
     (block
-      (declaration (property_name) (call_expression (function_name) (arguments (plain_value)))))))
+      (declaration
+        (property_name)
+        (call_expression
+          (function_name)
+          (arguments
+            (plain_value)))))))
 
 =============================================
 Triple-slash comments inside blocks
