@@ -742,6 +742,18 @@
           "value": "at_keyword"
         },
         {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "arguments"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
           "type": "STRING",
           "value": ";"
         }
@@ -1388,6 +1400,18 @@
           "members": [
             {
               "type": "SYMBOL",
+              "name": "using_clause"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
               "name": "mixin_block"
             },
             {
@@ -1395,6 +1419,19 @@
               "value": ";"
             }
           ]
+        }
+      ]
+    },
+    "using_clause": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "using"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "parameters"
         }
       ]
     },
@@ -2667,8 +2704,17 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "SYMBOL",
-              "name": "selectors"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "at_root_query"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "selectors"
+                }
+              ]
             },
             {
               "type": "BLANK"
@@ -2678,6 +2724,48 @@
         {
           "type": "SYMBOL",
           "name": "block"
+        }
+      ]
+    },
+    "at_root_query": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "("
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "with"
+            },
+            {
+              "type": "STRING",
+              "value": "without"
+            }
+          ]
+        },
+        {
+          "type": "STRING",
+          "value": ":"
+        },
+        {
+          "type": "REPEAT1",
+          "content": {
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_identifier_with_interpolation"
+            },
+            "named": true,
+            "value": "keyword_query"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": ")"
         }
       ]
     },
