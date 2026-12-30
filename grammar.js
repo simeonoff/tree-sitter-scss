@@ -198,7 +198,12 @@ module.exports = grammar({
 
     at_rule: ($) => seq($.at_keyword, sep(",", $._query), choice(";", $.block)),
 
-    content_at_rule: ($) => seq(alias("@content", $.at_keyword), ";"),
+    content_at_rule: ($) =>
+      seq(
+        alias("@content", $.at_keyword),
+        optional($.arguments),
+        ";"
+      ),
 
     use_statement: ($) =>
       seq(
@@ -322,8 +327,11 @@ module.exports = grammar({
         ),
         alias($._identifier, $.mixin_name),
         optional(alias($.include_arguments, $.arguments)),
+        optional($.using_clause),
         choice($.mixin_block, ";"),
       ),
+
+    using_clause: ($) => seq("using", $.parameters),
 
     include_arguments: ($) =>
       seq(
