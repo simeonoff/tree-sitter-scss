@@ -544,7 +544,21 @@ module.exports = grammar({
         $.block,
       ),
 
-    at_root_statement: ($) => seq("@at-root", optional($.selectors), $.block),
+    at_root_statement: ($) =>
+      seq(
+        "@at-root",
+        optional(choice($.at_root_query, $.selectors)),
+        $.block
+      ),
+
+    at_root_query: ($) =>
+      seq(
+        "(",
+        choice("with", "without"),
+        ":",
+        repeat1(alias($._identifier_with_interpolation, $.keyword_query)),
+        ")",
+      ),
 
     error_statement: ($) => seq("@error", $._value, ";"),
 

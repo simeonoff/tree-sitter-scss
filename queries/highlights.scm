@@ -160,6 +160,8 @@
   (using_clause "using" @keyword)
   (visibility_clause "hide" @keyword)
   (visibility_clause "show" @keyword)
+  (at_root_query "with" @keyword)
+  (at_root_query "without" @keyword)
 ]
 
 [
